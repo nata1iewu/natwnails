@@ -15,6 +15,7 @@ import {
 } from "@/lib/kv";
 import { sendClientEmail } from "@/lib/email";
 import { formatFriendlyDate, formatFriendlyTime } from "@/lib/format";
+import { DEPOSIT_AMOUNT } from "@/lib/pricing";
 
 const IG_URL = "https://instagram.com/nailsbynatwu";
 
@@ -146,7 +147,7 @@ export async function POST(request) {
     try {
       const friendlyDate = formatFriendlyDate(booking.date);
       const friendlyTime = formatFriendlyTime(booking.time);
-      const textMsg = `Hi ${booking.name}! Your appointment on ${friendlyDate} at ${friendlyTime} is confirmed! I will be reaching out shortly via the Instagram or phone number you provided me for the REQUIRED $5 deposit!
+      const textMsg = `Hi ${booking.name}! Your appointment on ${friendlyDate} at ${friendlyTime} is confirmed! I will be reaching out shortly via the Instagram or phone number you provided me for the REQUIRED $${DEPOSIT_AMOUNT} deposit!
 
 Thank you so much for showing interest in my work :) I appreciate YOU!!
 I can't wait to see you at your appointment!
@@ -158,7 +159,7 @@ Natalie Wu
 
 @nailsbynatwu on instagram`;
 
-      const htmlMsg = `<p>Hi ${booking.name}! Your appointment on ${friendlyDate} at ${friendlyTime} is confirmed! I will be reaching out shortly via the Instagram or phone number you provided me for the REQUIRED $5 deposit!</p>
+      const htmlMsg = `<p>Hi ${booking.name}! Your appointment on ${friendlyDate} at ${friendlyTime} is confirmed! I will be reaching out shortly via the Instagram or phone number you provided me for the REQUIRED $${DEPOSIT_AMOUNT} deposit!</p>
 <p>Thank you so much for showing interest in my work :) I appreciate YOU!!<br/>I can't wait to see you at your appointment!</p>
 <p>(if any changes are needed for your appointment, ie. cancellations, please MESSAGE ME on Instagram !!!)</p>
 <p>Best Regards,<br/>Natalie Wu</p>
